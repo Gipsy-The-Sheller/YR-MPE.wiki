@@ -96,7 +96,7 @@ This project is licensed under the GPL-3.0 License.
 ## Repositories / 存储库
 
 - **GitHub**: https://github.com/Gipsy-The-Sheller/YR-MPE
-- **Gitee**: Will come out soon.
+- **Gitee**: https://gitee.com/ZJXMolls/YR-MPE
 
 ---
 
