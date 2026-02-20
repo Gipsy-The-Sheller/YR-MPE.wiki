@@ -68,7 +68,7 @@ The dataset given in Wu & Liu (2019) is:
 |Camaenidae (Outgroup)|Pseudiberus liuae Wu, 2017|MN056414|
 |||MN056415|
 
-You may retrieve the fasta file of these data by [NCBI Batch EntreZ](https://www.ncbi.nlm.nih.gov/sites/batchentrez) or YR-MPE's plugin: SeqMatrix.
+You may retrieve the fasta file of these data by [NCBI Batch EntreZ](https://www.ncbi.nlm.nih.gov/sites/batchentrez) or YR-MPE's plugin: `SeqMatrix`.
 
 Once you've finished data retrieval, open YR-MPEA, find the tool button `ALIGN` on top of YR-MPEA interface. Single click, then select `Open Sequence Files`. Chose your fasta file from the popup dialog.
 
@@ -179,3 +179,174 @@ Our tutorial dataset selects `Pseudiberus liuae MN056414-MN056415` as its outgro
 Engligh version created by: Zhi-Jie Xu at 2026-2-20
 
 ## 中文
+
+> [!note]
+>
+> 在本教程中，我们将使用 YR-MPEA 平台中的插件进行单基因系统发育重建。虽然单独使用它们也是可以的，但你需要进行额外的数据传输和格式转换步骤。
+>
+> 为了方便，在本教程中我们通过 YRTools 使用 YR-MPE。当然，你也可以通过任何其他方式启动它，比如简单的 Python 脚本或 CLI 命令。
+
+在开始操作之前，你可能对我们接下来的主要步骤感到好奇。下面是一个流程图，简单说明了这些步骤。
+
+```mermaid
+flowchart TD
+A[导入序列文件] --> B[序列比对]
+B --> C[**可选**：优化编码序列比对]
+C --> D[**可选**：修剪比对]
+D --> E[**可选，仅核苷酸序列**：检测替换饱和度]
+E --> F[寻找最佳替换模型]
+B --> F
+F --> G[ML 树搜索]
+G --> H[**可选**：系统发育检验]
+H --> I[可视化系统发育树]
+G --> I
+I --> J[手动对树进行重新定根]
+```
+
+### 1. 数据集获取和导入
+
+在本教程中，我们将使用 Wu & Liu (2019) 中的 **ITS2** 数据集。ITS2 指的是内部转录间隔区 2，是核 5.8s 和 28s rDNA 之间的 rDNA 区域。由于它不编码 rRNA 或其他功能性 RNA，ITS2 更加可变，因此是一个常用的标记，携带比 rRNA 更多的系统发育信息，用于解决近缘物种之间的系统发育关系。
+
+> [!Note]
+> 原始文章：
+>
+> Wu M, Liu Z (2019) The first proven oxychilid land snail endemic to China (Eupulmonata, Gastrodontoidea). ZooKeys 870: 33-50. https://doi.org/10.3897/zookeys.870.32903
+
+Wu & Liu (2019) 提供的数据集如下：
+
+|科|物种|Genbank 登录号|
+|:---|:---|:---|
+|Euconulidae|Euconulus alderi (J.E. Gray, 1840)|MK299689|
+|||MK299710|
+||E. chersinus (Say, 1821)|MK299741|
+||E. dentatus (Sterki, 1893)|MK299732|
+|||MK299739|
+||E. fulvus (O.F. Müller, 1774)|MK299691|
+|||MK299693|
+|||MK299695|
+|||MK299702|
+|||MK299723|
+|||MK299724|
+|||MK299737|
+|||MK299738|
+||E. trochulus (Reinhardt, 1883)|MK299730|
+|||MK299731|
+||E. polygyratus (Pilsbry, 1899)|MK299747|
+|Pristilomatidae|Vitrea crystalline (O.F. Müller, 1774)|AY014113|
+|Oxychilidae|Oxychilus alliarius (Miller, 1822)|JF837183|
+|||AY014114|
+||O. cellarius (O.F. Müller, 1774)|AY014116|
+||O. helveticus (Blum, 1881)|AY014115|
+||Sinoxychilus melanoleucus gen. nov. & sp. nov.|MN056416|
+|||MN056417|
+|Camaenidae (外群)|Pseudiberus liuae Wu, 2017|MN056414|
+|||MN056415|
+
+你可以通过 [NCBI Batch EntreZ](https://www.ncbi.nlm.nih.gov/sites/batchentrez) 或 YR-MPE 的插件 `SeqMatrix` 获取这些数据的 fasta 文件。
+
+完成数据获取后，打开 YR-MPEA，在 YR-MPEA 界面顶部找到工具按钮 `ALIGN`。单击它，然后选择 `Open Sequence Files`。在弹出的对话框中选择你的 fasta 文件。
+
+当 fasta 文件成功加载后，会弹出一个 `Success` 消息框，通知已成功导入 25 条序列，界面上会出现一个标记为绿色的交互式文件图标。要预览序列，双击该图标，将弹出一个交互式序列查看器。
+
+### 2. 多序列比对
+
+下载的序列尚未比对。要对它们进行比对，单击 `ALIGN` 工具按钮 -- `Align by...` 单击以选择一个比对器。我们的序列是非编码核苷酸，因此 `MAFFT`、`Muscle 5` 和 `Clustal Omega` 都是可以的。`MACSE` 是用于蛋白编码基因 (PCGs) 的比对和优化。用它来处理非编码核苷酸序列是不合适的 \[例如细胞核、线粒体、叶绿体和原核 rRNA (18s、28s、5.8s、12s、16s、23s) 和转录间隔区、tRNA 以及线粒体基因组的 D-loop 区域\]。
+
+选择比对器后，将出现其对话框，你的文件会自动导入。如果不需要调整参数，直接单击 `Run {aligner name}` 按钮启动比对。比对过程的命令行日志可以在 `Console` 选项卡中查看，包括任何错误信息。
+
+> [!Important]
+>
+> 如果你在学术作品中使用YR-MPE的任何功能 （或者说，插件），请在每个插件的 `Citation` 选项卡中引用 YR-MPE 和插件的文章。
+
+比对完成后，你会收到一个 `Success` 消息框的通知。此时，底部右侧会出现一个 `Import to current platform` 按钮。单击它，图标背后的序列将被比对后的序列替换。关闭比对器的对话框，然后你可以再次双击图标查看比对结果。
+
+> [!Note]
+> **解决反向互补**
+>
+> 有时数据库中的一些核苷酸序列是反向测序的，并且与其他序列反向互补。由于多序列比对算法本身不处理反向互补比对，如果处理不当，这些序列可能会导致错误的比对。然而，`MAFFT` 可以在比对之前将每条序列的方向调整为相同。
+>
+> 因此，如果你发现比对结果奇怪，（特别是）有很多间隙，尝试使用 `MAFFT` 来解决这个问题。自动方向调整的功能可以在其 `Advanced parameters...` 对话框中的 `Direction adjustment` 下启用。选择 `adjust directions` 或 `adjust directions accurately`。
+
+### 3. 优化编码序列比对（可选，本教程中跳过）
+
+如果你的序列编码蛋白质，你可以打开 `MACSE` 并导入比对。然后在顶部选择 `Refine Alignment` 模式，然后运行 `MACSE` 来优化比对。优化完成后，单击 `Import to current platform` 保存优化结果。这对于突变率较快的基因特别有用，比如动物线粒体 CDS，或来自远缘类群的基因。
+
+直接使用 `MACSE` 比对编码序列也是可以的，但可能比对-优化工作流程花费更多时间。
+
+### 4. 修剪比对（可选）
+
+有时比对器可能会产生错误或不明确的比对区域，这些区域包含很少的系统发育信息和许多间隙。此外，大多数比对器拒绝在前端和后端引入间隙，因此可能会在这两个部分产生低质量的比对，特别是当序列的前端和后端不均匀时。
+
+我们使用比对修剪算法来丢弃这些区域。在 `YR-MPE` 中，`TrimAl` 和 `GBlocks` 用于比对修剪。要在 `YR-MPEA` 中使用它们，单击 `ALIGN` - `Trim Alignment by ...`。本快速教程选择 `TrimAl` 进行修剪，因为它可以自动决定最佳修剪策略。打开 `TrimAl` 对话框，然后直接单击 `Run TrimAl`。默认模式 `automated1` 将自动选择最佳的修剪策略。你也可以在 `Trimming mode` 组合框中选择其他模式（`Gappyout`、`Strict`、`Strict Plus`）。修剪完成后，将在 `Output preview` 选项卡中显示预览，其中保留的部分标记为 **灰色**。你可以参考预览来决定是否应用此结果。如果你想将其用于后续分析，请单击 `Import to current platform` 按钮。或者你可以直接关闭对话框或调整参数再次运行 `TrimAl`。
+
+> [!Warning]
+>
+> 过度修剪可能比比对错误更有害，因为它：
+>
+> 1. 丢弃了太多的系统发育信息位点。
+> 2. 使比对片段化并破坏原始字符频率，从而强烈影响后续步骤中 **似然 (likelihood)** 的计算。
+>
+> 手动修剪有时会过度，而且它们不能很好地重现，并且缺乏通用标准。因此，YR-MPE 不支持手动修剪。
+
+### 5. 检测替换饱和度（可选，仅核苷酸序列）
+
+重复突变（称为 `多重击中 (multiple hits)`）导致替换的低估。此外，当存在大量`多重击中`时，序列之间的替换往往会随机化，因为发生了太多的突变，这被称为 `替代饱和度`。在这种情况下，序列比对包含很少对系统发育有用的信息，最好停止分析。
+
+`YR-MPE` 集成了一种批量替换饱和度检测方法，通过散点图和 C 值实现。通过单击 `DISTANCE` - `Calculate & Plot Substitution Saturation` 启动它。
+
+唯一的参数是间隙处理（`成对删除 (Pairwise deletion)` 或 `完全删除 (Complete deletion)`）。`Pairwise deletion` 在计算差异时删除两条序列的间隙位点，而 `Complete deletion` 首先删除所有间隙位点，然后比较成对差异。**当对具有大量间隙的比对进行替换饱和度检测时，请使用 `Pairwise deletion` 以保留更多信息并防止偏差**。
+
+分析完成后，`Output preview` 页面将显示两个图表。1）转换和颠换与 p 距离图，其中红色和蓝色点表示转换和颠换。红色和蓝色点或趋势线的强烈接近或重叠，以及小的 C 值，表明存在强烈的替换饱和度。
+
+另一个图表是测试多个文件时所有 C 值的概览。在批量模式下，你可以通过文件选择组合框切换第一个图表。
+
+### 6. 寻找最佳替换模型
+
+> [!Note]
+> 此步骤也可以在步骤 7-8 中使用 `IQ-Tree` 执行。
+
+由于最大似然系统发育强烈依赖于一个适当的进化假设（即替换模型）来估计正确的树拓扑，此步骤**很重要**。一个合适的模型有助于算法校准替换过程，从而消除被低估替换的影响。
+
+要为比对选择最佳拟合模型，单击 `MODEL` - `Find Best Substitution Model (ML)` 打开 `ModelFinder` 封装器。`ModelFinder` 是一个超快且准确的模型选择器，基于在 `IQ-Tree` 中实现的最大似然 (ML) 估计。
+
+`ModelFinder` 的主要参数是 `Criterion`，指的是 3 种类型的 **信息准则** - 贝叶斯信息准则 (BIC)、赤池信息准则 (AIC) 和修正的赤池信息准则 (AICc)。这些值有助于评估模型对回归的简单性和有效性。根据 `IQ-Tree` 的建议，BIC 是默认选项。
+
+计算完成后，将在 `Output preview` 页面显示一个表格，包含模型、它们似然度的自然对数 (LogL)、每个准则的值及其权重（带有前缀 `w-`）。根据所选准则的最佳拟合模型将显示在顶部。单击 `Import to current platform` 将模型选择结果导入 `YR-MPEA`。之后，`YR-MPEA` 将自动将最佳拟合模型导入下游分析，并在最佳拟合模型在某些分析中不兼容时降级为排名最高的兼容模型。
+
+### 7. 使用 IQ-Tree 进行 ML 树搜索
+
+要打开 `IQ-Tree` 界面，单击 `PHYLOGENY` - `Maximum Likelihood (ML)` - `IQ-Tree 3`。然后比对和最佳拟合模型（如果存在）将自动导入到 `IQ-Tree`。
+
+如果你没有选择模型，将 `Substitution Model` 组合框保留为 `AUTO`，4 个复选框（+G、+I、+R、+ASC）为空，`State Freq.` 组合框为 `Estimated` 并运行程序，则 `IQ-Tree` 将使用 `ModelFinder` 在 **BIC** 准则下选择最佳拟合模型并将其应用于后续的树搜索。如果你需要指定自定义模型，请使用 `Substitution Model` 组合框选择主要替换假设。`Gamma Distribution`、`Invariable Sites` 和 `Free Rate Model` 用于速率异质性建模。`+G` 复选框后面的旋转框指的是 **gamma 类别** 的数量。`+ASC` 纠正没有常数位点的矩阵（即形态学矩阵或 SNP 矩阵）的鉴定偏差，以防止高估分支长度，因此不适用于此场景。
+
+如果你不需要检验你的系统发育并为分支生成支持值（例如 Bootstrap），你现在可以直接运行 `IQ-Tree`。如果需要，请参阅 **8. 系统发育检验**。
+
+### 8. 系统发育检验（可选）
+
+`IQ-Tree` 提供多种方法来检验分支。`YR-MPE` 将其中 3 种集成到其图形界面中，即 `Ultrafast bootstrap` (UFBoot)、`Approximate Bayes Test` (aBayes) 和 `Shimodaira-Hasegawa approximate likelihood ratio test` (SH-aLRT)。有关这些方法的更多信息，请参阅 [**IQ-Tree 教程**](https://iqtree.github.io/doc/Tutorial)。你可以在启动 `IQ-Tree` 之前配置这些参数。
+
+### 9. 可视化
+
+系统发育重建完成后，最大似然系统发育图将显示在 `IQ-Tree` 的 `Output preview` 页面上的嵌入式 `IcyTree` 中。此外，你可以将其导入 `YR-MPEA` 并通过单击新的树文件图标在 `IcyTree` 对话框中打开它。
+
+要显示分支的支持值，单击 `Style` - `Internal node text` - `Label`。然后分支的支持将投影到其对应的分支群。
+
+要折叠分支群以模仿原始文章的布局，将鼠标悬停在目标分支群上并单击。
+
+要保存树拓扑和元数据的副本，单击 `File` - `Export tree as` - \[`NEXUS` / `Newick` / `PhyloXML` / `NeXML`\]。这些格式可以被 `IcyTree` 识别以进行进一步的注释和编辑。要保存树的矢量图形，将树导出为 `SVG image`，然后使用 `InkSpace`、`Adobe illustrator` 等编辑图形。要保存树的位图，将其导出为 `PNG image` 或 `JPEG image`。
+
+> [!Note]
+>
+> 有关 `IcyTree` 的更多信息，请参阅其 [**用户手册**](https://icytree.org/manual/)。
+>
+> 你也可以在其[**网站**](https://icytree.org)上在线使用 IcyTree。
+
+### 10. 重新定根
+
+我们的教程数据集选择 `Pseudiberus liuae MN056414-MN056415` 作为外群。因此，要重新定根，找出只包含 `MN056414` 和 `MN056415` 的分支群，将鼠标悬停在其分支上，然后按住 `Shift` 并单击以在此分支处重新定根。
+
+> [!Note] **我应该是在系统树重建之前指定外群还是在重建后重新定根？**
+>
+> 对于时间可逆模型（`GTR` 模型及其简化模型，如核苷酸的 `JC`、`HKY`、`TN`，以及蛋白质的 `JTT`、`LG`、`WAG`），在重建后重新定根是可以的。它只在使用时间不可逆模型（例如 `UNREST`）时会导致偏差，这些模型不会被我们的工作流程和标准（信息准则）选择。
+
+中文版由 GLM-4.7 翻译
