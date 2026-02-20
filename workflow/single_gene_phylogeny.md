@@ -72,17 +72,17 @@ You may retrieve the fasta file of these data by [NCBI Batch EntreZ](https://www
 
 Once you've finished data retrieval, open YR-MPEA, find the tool button `ALIGN` on top of YR-MPEA interface. Single click, then select `Open Sequence Files`. Chose your fasta file from the popup dialog.
 
-![Open file](../images/single_gene_ML/open-file.png)
+<img width="400" height="auto" alt="open-file" src="https://github.com/user-attachments/assets/f0a12697-cf85-4b4f-acfe-532b60719241" />
 
 Once the fasta file is successfully loaded, a `Success` message box will pop up and inform that 25 sequences are successfully imported, and an interactive file icon marked green will appear on the interface. To preview the sequences, double-click the icon and an interactive sequence viewer will pop up.
 
-![Sequence Viewer](../images/single_gene_ML/sequence-viewer.png)
+<img width="400" height="auto" alt="sequence-viewer" src="https://github.com/user-attachments/assets/37b53e39-7bea-4e1d-b9e5-672268516b23" />
 
 ### 2. Multiple sequence alignment
 
 The downloaded sequences are not yet aligned. To align them, click the `ALIGN` tool button -- `Align by...` to click to choose an aligner. Our sequences are non-coding nucleotides, thus, `MAFFT`, `Muscle 5` and `Clustal Omega` are okay. `MACSE` is for protein-coding genes (PCGs) alignment and refinement. It is inappropriate to use it to process non-coding nucleotide sequences \[e.g. nuclear, mitochondrial, chloroplast and prokaryotic rRNAs (18s, 28s, 5.8s, 12s, 16s, 23s) and transcribed spacers, tRNAs and mitogenome's D-loop region\].
 
-![Choose Aligner](../images/single_gene_ML/choose-aligner.png)
+<img width="400" height="auto" alt="choose-aligner" src="https://github.com/user-attachments/assets/6629c29a-fe31-4566-8442-87adb25435bd" />
 
 After choosing the aligner, its dialog will appear, with your file automatically imported. If no parameter adjustion is needed, click `Run {aligner name}` button straight to launch the align. The command-line logs of the aligner process can be viewed at the `Console` tab, including any error information.
 
@@ -111,7 +111,7 @@ Sometimes aligners may produce wrong or ambiguious alignment regions, with littl
 
 We use alignment trimming algorithms to discard these regions. In `YR-MPE`, `TrimAl` and `GBlocks` are for alignment trimming. To use them in `YR-MPEA`, click `ALIGN` - `Trim Alignment by ...`. This quick tutorial selects `TrimAl` for trimming, as it can automatically decide the best trimming strategy. Open the `TrimAl` dialog, and then click `Run TrimAl` straight. The default mode `automated1` will automatically select the best-fit trimming strategy. You can also choose other modes (`Gappyout`, `Strict`, `Strict Plus`) in the `Trimming mode` combo box. Once the trimming is completed, a preview will be displayed at `Output preview` tab, in which retained parts are marked **grey**. You can refer to the preview to decide whether to apply this result. If you want to keep it for following analyses, click `Import to current platform` button. Or you can just close the dialog or adjust parameters to run `TrimAl` again.
 
-![TrimAl](../images/single_gene_ML/trimal.png)
+<img width="400" height="auto" alt="trimal" src="https://github.com/user-attachments/assets/23dad8df-8179-4d49-ab09-bd102b6090f4" />
 
 > [!Warning]
 >
@@ -134,7 +134,7 @@ After the analyses, 2 plots will be displayed on `Output preview` page. 1) The t
 
 Another plot is the overview of all C-values when testing multiple files. In batch mode, you can switch the first plot by the File selection combo box.
 
-![Saturation](../images/single_gene_ML/test-saturation.png)
+<img width="400" height="auto" alt="test-saturation" src="https://github.com/user-attachments/assets/ffa273cc-7945-4829-9d35-4fbed2e2a89b" />
 
 ### 6. Find best-fit substitution model
 
@@ -149,7 +149,7 @@ The main parameter of `ModelFinder` is the `Criterion`, referring to 3 types of 
 
 After the calculation, a table will be displayed at `Output preview` page, containing models, the natural logarithm of their likelihood (LogL), the value of each criterion and their weights (with prefix `w-`). The best-fit model according to the selected criterion will be displayed on top. click `Import to current platform` to import the model selection results to `YR-MPEA`. After that, `YR-MPEA` will automatically import the best-fit model to downstream analyses and downgrade to a compatible model with most high ranking when the best-fit model isn't compatible in some analyses.
 
-![ModelFinder](../images/single_gene_ML/modelfinder.png)
+<img width="400" height="auto" alt="modelfinder" src="https://github.com/user-attachments/assets/fc4262c0-f9de-4f36-ae82-544cbc8e7e55" />
 
 ### 7. ML tree search with IQ-Tree
 
@@ -159,7 +159,7 @@ If you did not select a model, leave the `Substitution Model` combo box `AUTO`, 
 
 If you do not need to test your phylogeny and generate support values (e.g. Bootstrap) for branches, you can now run `IQ-Tree` straight. If not, see **8. Test of Phylogeny**.
 
-![IQ-Tree](../images/single_gene_ML/iqtree.png)
+<img width="400" height="auto" alt="iqtree" src="https://github.com/user-attachments/assets/fce101e8-995e-4e24-ac22-b5c421039783" />
 
 ### 8. Test of phylogeny (Optional)
 
@@ -169,6 +169,8 @@ If you do not need to test your phylogeny and generate support values (e.g. Boot
 
 Once the phylogenetic reconstruction is finished, the maximum likelihood phylogram will be displayed in an embedded `IcyTree` on `IQ-Tree`'s `Output preview` page. Also, you may import it to `YR-MPEA` and open it in `IcyTree` dialog by clicking a new tree file
 icon.
+
+<img width="400" height="auto" alt="icytree" src="https://github.com/user-attachments/assets/1377253b-5859-4213-8579-467b9162952e" />
 
 To showcase a branch's support value, click `Style` - `Internal node text` - `Label`. Then branch's support will be projected to its corresponding clade.
 
@@ -190,7 +192,7 @@ Our tutorial dataset selects `Pseudiberus liuae MN056414-MN056415` as its outgro
 >
 > Reroot the tree Reroot after the reconstruction is okay for time-reversible models (the `GTR` model and its simplified models, like `JC`, `HKY`, `TN` for nucleotides, and `JTT`, `LG`, `WAG` for protein) . It only causes deviations when a time-irreversible model (e.g. `UNREST`), which are not selected with our workflow and standard (information critrion).
 
-![Reroot & Collapse](../images/single_gene_ML/collapse-nodes-and-reroot.png)
+<img width="400" height="auto" alt="collapse-nodes-and-reroot" src="https://github.com/user-attachments/assets/25a77e23-cd22-4054-b08c-b551d6d1881f" />
 
 Engligh version created by: Zhi-Jie Xu at 2026-2-20
 
@@ -262,17 +264,17 @@ Wu & Liu (2019) 提供的数据集如下：
 
 完成数据获取后，打开 YR-MPEA，在 YR-MPEA 界面顶部找到工具按钮 `ALIGN`。单击它，然后选择 `Open Sequence Files`。在弹出的对话框中选择你的 fasta 文件。
 
-![Open file](../images/single_gene_ML/open-file.png)
+<img width="400" height="auto" alt="open-file" src="https://github.com/user-attachments/assets/f0a12697-cf85-4b4f-acfe-532b60719241" />
 
 当 fasta 文件成功加载后，会弹出一个 `Success` 消息框，通知已成功导入 25 条序列，界面上会出现一个标记为绿色的交互式文件图标。要预览序列，双击该图标，将弹出一个交互式序列查看器。
 
-![Sequence Viewer](../images/single_gene_ML/sequence-viewer.png)
+<img width="400" height="auto" alt="sequence-viewer" src="https://github.com/user-attachments/assets/37b53e39-7bea-4e1d-b9e5-672268516b23" />
 
 ### 2. 多序列比对
 
 下载的序列尚未比对。要对它们进行比对，单击 `ALIGN` 工具按钮 -- `Align by...` 单击以选择一个比对器。我们的序列是非编码核苷酸，因此 `MAFFT`、`Muscle 5` 和 `Clustal Omega` 都是可以的。`MACSE` 是用于蛋白编码基因 (PCGs) 的比对和优化。用它来处理非编码核苷酸序列是不合适的 \[例如细胞核、线粒体、叶绿体和原核 rRNA (18s、28s、5.8s、12s、16s、23s) 和转录间隔区、tRNA 以及线粒体基因组的 D-loop 区域\]。
 
-![Choose Aligner](../images/single_gene_ML/choose-aligner.png)
+<img width="400" height="auto" alt="choose-aligner" src="https://github.com/user-attachments/assets/6629c29a-fe31-4566-8442-87adb25435bd" />
 
 选择比对器后，将出现其对话框，你的文件会自动导入。如果不需要调整参数，直接单击 `Run {aligner name}` 按钮启动比对。比对过程的命令行日志可以在 `Console` 选项卡中查看，包括任何错误信息。
 
@@ -301,7 +303,7 @@ Wu & Liu (2019) 提供的数据集如下：
 
 我们使用比对修剪算法来丢弃这些区域。在 `YR-MPE` 中，`TrimAl` 和 `GBlocks` 用于比对修剪。要在 `YR-MPEA` 中使用它们，单击 `ALIGN` - `Trim Alignment by ...`。本快速教程选择 `TrimAl` 进行修剪，因为它可以自动决定最佳修剪策略。打开 `TrimAl` 对话框，然后直接单击 `Run TrimAl`。默认模式 `automated1` 将自动选择最佳的修剪策略。你也可以在 `Trimming mode` 组合框中选择其他模式（`Gappyout`、`Strict`、`Strict Plus`）。修剪完成后，将在 `Output preview` 选项卡中显示预览，其中保留的部分标记为 **灰色**。你可以参考预览来决定是否应用此结果。如果你想将其用于后续分析，请单击 `Import to current platform` 按钮。或者你可以直接关闭对话框或调整参数再次运行 `TrimAl`。
 
-![TrimAl](../images/single_gene_ML/trimal.png)
+<img width="400" height="auto" alt="trimal" src="https://github.com/user-attachments/assets/23dad8df-8179-4d49-ab09-bd102b6090f4" />
 
 > [!Warning]
 >
@@ -324,7 +326,7 @@ Wu & Liu (2019) 提供的数据集如下：
 
 另一个图表是测试多个文件时所有 C 值的概览。在批量模式下，你可以通过文件选择组合框切换第一个图表。
 
-![Saturation](../images/single_gene_ML/test-saturation.png)
+<img width="400" height="auto" alt="test-saturation" src="https://github.com/user-attachments/assets/ffa273cc-7945-4829-9d35-4fbed2e2a89b" />
 
 ### 6. 寻找最佳替换模型
 
@@ -339,7 +341,7 @@ Wu & Liu (2019) 提供的数据集如下：
 
 计算完成后，将在 `Output preview` 页面显示一个表格，包含模型、它们似然度的自然对数 (LogL)、每个准则的值及其权重（带有前缀 `w-`）。根据所选准则的最佳拟合模型将显示在顶部。单击 `Import to current platform` 将模型选择结果导入 `YR-MPEA`。之后，`YR-MPEA` 将自动将最佳拟合模型导入下游分析，并在最佳拟合模型在某些分析中不兼容时降级为排名最高的兼容模型。
 
-![ModelFinder](../images/single_gene_ML/modelfinder.png)
+<img width="400" height="auto" alt="modelfinder" src="https://github.com/user-attachments/assets/fc4262c0-f9de-4f36-ae82-544cbc8e7e55" />
 
 ### 7. 使用 IQ-Tree 进行 ML 树搜索
 
@@ -349,7 +351,7 @@ Wu & Liu (2019) 提供的数据集如下：
 
 如果你不需要检验你的系统发育并为分支生成支持值（例如 Bootstrap），你现在可以直接运行 `IQ-Tree`。如果需要，请参阅 **8. 系统发育检验**。
 
-![IQ-Tree](../images/single_gene_ML/iqtree.png)
+<img width="400" height="auto" alt="iqtree" src="https://github.com/user-attachments/assets/fce101e8-995e-4e24-ac22-b5c421039783" />
 
 ### 8. 系统发育检验（可选）
 
@@ -358,6 +360,8 @@ Wu & Liu (2019) 提供的数据集如下：
 ### 9. 可视化
 
 系统发育重建完成后，最大似然系统发育图将显示在 `IQ-Tree` 的 `Output preview` 页面上的嵌入式 `IcyTree` 中。此外，你可以将其导入 `YR-MPEA` 并通过单击新的树文件图标在 `IcyTree` 对话框中打开它。
+
+<img width="400" height="auto" alt="icytree" src="https://github.com/user-attachments/assets/1377253b-5859-4213-8579-467b9162952e" />
 
 要显示分支的支持值，单击 `Style` - `Internal node text` - `Label`。然后分支的支持将投影到其对应的节点。
 
@@ -370,6 +374,8 @@ Wu & Liu (2019) 提供的数据集如下：
 > 有关 `IcyTree` 的更多信息，请参阅其 [**用户手册**](https://icytree.org/manual/)。
 >
 > 你也可以在其[**网站**](https://icytree.org)上在线使用 IcyTree。
+
+<img width="400" height="auto" alt="collapse-nodes-and-reroot" src="https://github.com/user-attachments/assets/25a77e23-cd22-4054-b08c-b551d6d1881f" />
 
 ### 10. 重新定根
 
