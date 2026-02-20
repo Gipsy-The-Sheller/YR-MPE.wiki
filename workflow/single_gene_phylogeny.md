@@ -72,11 +72,17 @@ You may retrieve the fasta file of these data by [NCBI Batch EntreZ](https://www
 
 Once you've finished data retrieval, open YR-MPEA, find the tool button `ALIGN` on top of YR-MPEA interface. Single click, then select `Open Sequence Files`. Chose your fasta file from the popup dialog.
 
+![Open file](../images/single_gene_ML/open-file.png)
+
 Once the fasta file is successfully loaded, a `Success` message box will pop up and inform that 25 sequences are successfully imported, and an interactive file icon marked green will appear on the interface. To preview the sequences, double-click the icon and an interactive sequence viewer will pop up.
+
+![Sequence Viewer](../images/single_gene_ML/sequence-viewer.png)
 
 ### 2. Multiple sequence alignment
 
 The downloaded sequences are not yet aligned. To align them, click the `ALIGN` tool button -- `Align by...` to click to choose an aligner. Our sequences are non-coding nucleotides, thus, `MAFFT`, `Muscle 5` and `Clustal Omega` are okay. `MACSE` is for protein-coding genes (PCGs) alignment and refinement. It is inappropriate to use it to process non-coding nucleotide sequences \[e.g. nuclear, mitochondrial, chloroplast and prokaryotic rRNAs (18s, 28s, 5.8s, 12s, 16s, 23s) and transcribed spacers, tRNAs and mitogenome's D-loop region\].
+
+![Choose Aligner](../images/single_gene_ML/choose-aligner.png)
 
 After choosing the aligner, its dialog will appear, with your file automatically imported. If no parameter adjustion is needed, click `Run {aligner name}` button straight to launch the align. The command-line logs of the aligner process can be viewed at the `Console` tab, including any error information.
 
@@ -105,6 +111,8 @@ Sometimes aligners may produce wrong or ambiguious alignment regions, with littl
 
 We use alignment trimming algorithms to discard these regions. In `YR-MPE`, `TrimAl` and `GBlocks` are for alignment trimming. To use them in `YR-MPEA`, click `ALIGN` - `Trim Alignment by ...`. This quick tutorial selects `TrimAl` for trimming, as it can automatically decide the best trimming strategy. Open the `TrimAl` dialog, and then click `Run TrimAl` straight. The default mode `automated1` will automatically select the best-fit trimming strategy. You can also choose other modes (`Gappyout`, `Strict`, `Strict Plus`) in the `Trimming mode` combo box. Once the trimming is completed, a preview will be displayed at `Output preview` tab, in which retained parts are marked **grey**. You can refer to the preview to decide whether to apply this result. If you want to keep it for following analyses, click `Import to current platform` button. Or you can just close the dialog or adjust parameters to run `TrimAl` again.
 
+![TrimAl](../images/single_gene_ML/trimal.png)
+
 > [!Warning]
 >
 > Excessive trimming may be much more harmful than alignment errors, as it:
@@ -126,6 +134,8 @@ After the analyses, 2 plots will be displayed on `Output preview` page. 1) The t
 
 Another plot is the overview of all C-values when testing multiple files. In batch mode, you can switch the first plot by the File selection combo box.
 
+![Saturation](../images/single_gene_ML/test-saturation.png)
+
 ### 6. Find best-fit substitution model
 
 > [!Note]
@@ -139,6 +149,8 @@ The main parameter of `ModelFinder` is the `Criterion`, referring to 3 types of 
 
 After the calculation, a table will be displayed at `Output preview` page, containing models, the natural logarithm of their likelihood (LogL), the value of each criterion and their weights (with prefix `w-`). The best-fit model according to the selected criterion will be displayed on top. click `Import to current platform` to import the model selection results to `YR-MPEA`. After that, `YR-MPEA` will automatically import the best-fit model to downstream analyses and downgrade to a compatible model with most high ranking when the best-fit model isn't compatible in some analyses.
 
+![ModelFinder](../images/single_gene_ML/modelfinder.png)
+
 ### 7. ML tree search with IQ-Tree
 
 To open the `IQ-Tree` interface, click `PHYLOGENY` - `Maximum Likelihood (ML)` - `IQ-Tree 3`. Then the alignment and the best-fit model (if exists) will be automatically imported to `IQ-Tree`.
@@ -146,6 +158,8 @@ To open the `IQ-Tree` interface, click `PHYLOGENY` - `Maximum Likelihood (ML)` -
 If you did not select a model, leave the `Substitution Model` combo box `AUTO`, 4 checkboxes (+G, +I, +R, +ASC) blank, the `State Freq.` combo box `Estimated` and run the program, then `IQ-Tree` will select best-fit model under **BIC** criterion with `ModelFinder` and apply it to the following tree search. If you need to specify a customized model, select the main substitution assumption with `Substitution Model` combo box. `Gamma Distribution`, `Invariable Sites` and `Free Rate Model` are for rate heterogeneity modeling. The spinbox after the `+G` checkbox refers to the count of **gamma categories**. `+ASC` corrects asertain biases for a matrix without constant sites (i.e. a morphological matrix or a SNP matrix) to prevent overestimation of branch lengths, thus isn't applicable in this scene.
 
 If you do not need to test your phylogeny and generate support values (e.g. Bootstrap) for branches, you can now run `IQ-Tree` straight. If not, see **8. Test of Phylogeny**.
+
+![IQ-Tree](../images/single_gene_ML/iqtree.png)
 
 ### 8. Test of phylogeny (Optional)
 
@@ -175,6 +189,8 @@ Our tutorial dataset selects `Pseudiberus liuae MN056414-MN056415` as its outgro
 > [!Note] **Should I specify the outgroup prior to tree reconstruction or reroot the tree after it?**
 >
 > Reroot the tree Reroot after the reconstruction is okay for time-reversible models (the `GTR` model and its simplified models, like `JC`, `HKY`, `TN` for nucleotides, and `JTT`, `LG`, `WAG` for protein) . It only causes deviations when a time-irreversible model (e.g. `UNREST`), which are not selected with our workflow and standard (information critrion).
+
+![Reroot & Collapse](../images/single_gene_ML/collapse-nodes-and-reroot.png)
 
 Engligh version created by: Zhi-Jie Xu at 2026-2-20
 
@@ -246,11 +262,17 @@ Wu & Liu (2019) 提供的数据集如下：
 
 完成数据获取后，打开 YR-MPEA，在 YR-MPEA 界面顶部找到工具按钮 `ALIGN`。单击它，然后选择 `Open Sequence Files`。在弹出的对话框中选择你的 fasta 文件。
 
+![Open file](../images/single_gene_ML/open-file.png)
+
 当 fasta 文件成功加载后，会弹出一个 `Success` 消息框，通知已成功导入 25 条序列，界面上会出现一个标记为绿色的交互式文件图标。要预览序列，双击该图标，将弹出一个交互式序列查看器。
+
+![Sequence Viewer](../images/single_gene_ML/sequence-viewer.png)
 
 ### 2. 多序列比对
 
 下载的序列尚未比对。要对它们进行比对，单击 `ALIGN` 工具按钮 -- `Align by...` 单击以选择一个比对器。我们的序列是非编码核苷酸，因此 `MAFFT`、`Muscle 5` 和 `Clustal Omega` 都是可以的。`MACSE` 是用于蛋白编码基因 (PCGs) 的比对和优化。用它来处理非编码核苷酸序列是不合适的 \[例如细胞核、线粒体、叶绿体和原核 rRNA (18s、28s、5.8s、12s、16s、23s) 和转录间隔区、tRNA 以及线粒体基因组的 D-loop 区域\]。
+
+![Choose Aligner](../images/single_gene_ML/choose-aligner.png)
 
 选择比对器后，将出现其对话框，你的文件会自动导入。如果不需要调整参数，直接单击 `Run {aligner name}` 按钮启动比对。比对过程的命令行日志可以在 `Console` 选项卡中查看，包括任何错误信息。
 
@@ -279,6 +301,8 @@ Wu & Liu (2019) 提供的数据集如下：
 
 我们使用比对修剪算法来丢弃这些区域。在 `YR-MPE` 中，`TrimAl` 和 `GBlocks` 用于比对修剪。要在 `YR-MPEA` 中使用它们，单击 `ALIGN` - `Trim Alignment by ...`。本快速教程选择 `TrimAl` 进行修剪，因为它可以自动决定最佳修剪策略。打开 `TrimAl` 对话框，然后直接单击 `Run TrimAl`。默认模式 `automated1` 将自动选择最佳的修剪策略。你也可以在 `Trimming mode` 组合框中选择其他模式（`Gappyout`、`Strict`、`Strict Plus`）。修剪完成后，将在 `Output preview` 选项卡中显示预览，其中保留的部分标记为 **灰色**。你可以参考预览来决定是否应用此结果。如果你想将其用于后续分析，请单击 `Import to current platform` 按钮。或者你可以直接关闭对话框或调整参数再次运行 `TrimAl`。
 
+![TrimAl](../images/single_gene_ML/trimal.png)
+
 > [!Warning]
 >
 > 过度修剪可能比比对错误更有害，因为它：
@@ -296,9 +320,11 @@ Wu & Liu (2019) 提供的数据集如下：
 
 唯一的参数是间隙处理（`成对删除 (Pairwise deletion)` 或 `完全删除 (Complete deletion)`）。`Pairwise deletion` 在计算差异时删除两条序列的间隙位点，而 `Complete deletion` 首先删除所有间隙位点，然后比较成对差异。**当对具有大量间隙的比对进行替换饱和度检测时，请使用 `Pairwise deletion` 以保留更多信息并防止偏差**。
 
-分析完成后，`Output preview` 页面将显示两个图表。1）转换和颠换与 p 距离图，其中红色和蓝色点表示转换和颠换。红色和蓝色点或趋势线的强烈接近或重叠，以及小的 C 值，表明存在强烈的替换饱和度。
+分析完成后，`Output preview` 页面将显示两个图表。1）转换和颠换与 p 距离图，其中红色和蓝色点表示转换和颠换。红色和蓝色点或趋势线的强烈接近或重叠，以及小的 C 值，表明存在强烈的替换饱和。
 
 另一个图表是测试多个文件时所有 C 值的概览。在批量模式下，你可以通过文件选择组合框切换第一个图表。
+
+![Saturation](../images/single_gene_ML/test-saturation.png)
 
 ### 6. 寻找最佳替换模型
 
@@ -313,6 +339,8 @@ Wu & Liu (2019) 提供的数据集如下：
 
 计算完成后，将在 `Output preview` 页面显示一个表格，包含模型、它们似然度的自然对数 (LogL)、每个准则的值及其权重（带有前缀 `w-`）。根据所选准则的最佳拟合模型将显示在顶部。单击 `Import to current platform` 将模型选择结果导入 `YR-MPEA`。之后，`YR-MPEA` 将自动将最佳拟合模型导入下游分析，并在最佳拟合模型在某些分析中不兼容时降级为排名最高的兼容模型。
 
+![ModelFinder](../images/single_gene_ML/modelfinder.png)
+
 ### 7. 使用 IQ-Tree 进行 ML 树搜索
 
 要打开 `IQ-Tree` 界面，单击 `PHYLOGENY` - `Maximum Likelihood (ML)` - `IQ-Tree 3`。然后比对和最佳拟合模型（如果存在）将自动导入到 `IQ-Tree`。
@@ -320,6 +348,8 @@ Wu & Liu (2019) 提供的数据集如下：
 如果你没有选择模型，将 `Substitution Model` 组合框保留为 `AUTO`，4 个复选框（+G、+I、+R、+ASC）为空，`State Freq.` 组合框为 `Estimated` 并运行程序，则 `IQ-Tree` 将使用 `ModelFinder` 在 **BIC** 准则下选择最佳拟合模型并将其应用于后续的树搜索。如果你需要指定自定义模型，请使用 `Substitution Model` 组合框选择主要替换假设。`Gamma Distribution`、`Invariable Sites` 和 `Free Rate Model` 用于速率异质性建模。`+G` 复选框后面的旋转框指的是 **gamma 类别** 的数量。`+ASC` 纠正没有常数位点的矩阵（即形态学矩阵或 SNP 矩阵）的鉴定偏差，以防止高估分支长度，因此不适用于此场景。
 
 如果你不需要检验你的系统发育并为分支生成支持值（例如 Bootstrap），你现在可以直接运行 `IQ-Tree`。如果需要，请参阅 **8. 系统发育检验**。
+
+![IQ-Tree](../images/single_gene_ML/iqtree.png)
 
 ### 8. 系统发育检验（可选）
 
@@ -329,7 +359,7 @@ Wu & Liu (2019) 提供的数据集如下：
 
 系统发育重建完成后，最大似然系统发育图将显示在 `IQ-Tree` 的 `Output preview` 页面上的嵌入式 `IcyTree` 中。此外，你可以将其导入 `YR-MPEA` 并通过单击新的树文件图标在 `IcyTree` 对话框中打开它。
 
-要显示分支的支持值，单击 `Style` - `Internal node text` - `Label`。然后分支的支持将投影到其对应的分支群。
+要显示分支的支持值，单击 `Style` - `Internal node text` - `Label`。然后分支的支持将投影到其对应的节点。
 
 要折叠分支群以模仿原始文章的布局，将鼠标悬停在目标分支群上并单击。
 
@@ -348,5 +378,7 @@ Wu & Liu (2019) 提供的数据集如下：
 > [!Note] **我应该是在系统树重建之前指定外群还是在重建后重新定根？**
 >
 > 对于时间可逆模型（`GTR` 模型及其简化模型，如核苷酸的 `JC`、`HKY`、`TN`，以及蛋白质的 `JTT`、`LG`、`WAG`），在重建后重新定根是可以的。它只在使用时间不可逆模型（例如 `UNREST`）时会导致偏差，这些模型不会被我们的工作流程和标准（信息准则）选择。
+
+![Reroot & Collapse](../images/single_gene_ML/collapse-nodes-and-reroot.png)
 
 中文版由 GLM-4.7 翻译
