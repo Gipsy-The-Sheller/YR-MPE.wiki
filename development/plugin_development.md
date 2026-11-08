@@ -1,8 +1,13 @@
 # Plugin development
 
-## Composition of a plugin
+> **Status:** historical overview. The maintained contract for new plugins
+> and the old-plugin refactor is
+> [`docs/plugin-development-standard.md`](../../docs/plugin-development-standard.md).
+> This page does not override that standard.
 
-YR-MPE is developed on PyQt5 ecosystem. Plugins are developed with PyQt. A plugin itself is a `QWidget` class (can also be `QMainWindow` or inherit from other plugins, etc.) and an entry point (a class with a `run()` function returning a plugin object). Therefore, a plugin can be constructed as:
+## 1. Composition of a plugin
+
+YR-MPE is developed on PyQt5 ecosystem. Plugins are developed with PyQt. A plugin itself is a `QWidget` class (can also be `QMainWindow` or `QDialog` or inherit from other plugins, etc.) and an entry point (a class with a `run()` function returning a plugin object). Therefore, a plugin can be constructed as:
 
 ```Python
 class Plugin(QWidget):
@@ -38,7 +43,7 @@ class HelloPlugin(QWidget):
 
 ```
 
-## Plugin configuration
+## 2. Plugin configuration
 
 Plugins can be added by configuring in `plugins` list in `settings.json` like:
 
@@ -72,7 +77,7 @@ Required Attributes:
 |runtime|plugin type (must be `polypyplug`)|
 
 
-## Use default templates to create a new plugin
+## 3. Use default templates to create a new plugin
 
 YR-MPE provides default UI and processing thread templates in `YR_MPE/templates` directory. The `BasePlugin` (from `.template.base_plugin_ui`) and `BaseProcessThread` (from `.template.base_plugin_thread`) provides a framework to create packaging for algorithm tools (like `MAFFT`, `IQ-Tree 3` or other tools packaged in `YR-MPE`). `BasePlugin` provides pre-defined 4 tabulars (`Input & parameters`, `Output preview`, `Console`, `Citation`). Inherit the templates to use them:
 
@@ -116,3 +121,18 @@ Attributes:
 |-|-|`setup_citation_tab()`|citation tab UI layout|
 |-|-|`run_analysis()`|Logic to launch the tool|
 |-|-|`stop_analysis()`|Logic to stop the tool|
+
+## 4. Embed your own PyQt software into YR-MPE
+
+YR-MPE can use any PyQt software as its plugin. Therefore you may embed any PyQt script created on your own (pre-packaged into class `SoftWare` inheriting `QWidget` in example) into YR_MPE like:
+
+```python
+class SoftWare(QWidget):
+    # Software implement
+
+class Entry:
+    def run(self):
+        return SoftWare()
+```
+
+or just simply add a function `run(self)` that returns `self` in your software class.

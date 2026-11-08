@@ -1,6 +1,8 @@
+> **Legacy page.** This plugin note predates YR-MPE v1.1.0. The current reference is the [tool reference](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/manual/tool-reference.pdf) and [user manual](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/manual/manual.pdf).
+
 # Usage: Muscle 5
 
-[English](##English) | [中文](##中文)
+[English](#English) | [中文](#中文)
 
 ![](https://img.shields.io/badge/sort-multiple_sequence_alignment-blue.svg)
 ![](https://img.shields.io/badge/license-GPL_3.0-green.svg)
