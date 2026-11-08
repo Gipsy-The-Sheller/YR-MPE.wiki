@@ -2,104 +2,83 @@
 
 **English** | [中文](#中文)
 
----
+Welcome to the wiki for **YR-MPE v1.1.0** — a modular molecular phylogenetics
+and evolution toolkit for the YRTools host, with **YPhylo Workbench** as its
+integrated desktop environment.
 
-## English
+## Start here
 
-Welcome to the **YR-MPE (Molecular Phylogenetics Evolution Plugin Sets for YRTools)** wiki!
+- **[Installation and first launch](User-Guide)** — Windows release, source
+  install, Initializer and workspace setup.
+- **[Using the workbench](Usage)** — menu map, common plugin window, and the
+  core analysis workflows.
+- **[Plugins](Plugins)** — the current plugin inventory by menu.
+- **[Agent bridge](Agent-Bridge)** — local JSONL control, semantic actions and
+  workflow recording.
+- **[Case studies](Case-Studies)** — nine worked examples with example data.
+- **[Architecture](Architecture)** — typed workspace, plugin contract,
+  provenance and workflow compiler.
+- **[Changelog](Changelog)** — what changed in v1.1.0.
 
-### Quick Start
+## Current documentation
 
-Below is all available workflow tutorials:
+The PDF manual is the authoritative user reference:
 
-- **Single-gene Maximum Likelihood Phylogeny**: A detailed tutorial for novices to construct a phylogenetic tree with maximum likelihood method.
+- [User manual](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/manual/manual.pdf)
+  — installation, every menu, agent bridge, plugin development.
+- [Case studies](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/cases/cases.pdf)
+  — single-gene, Sanger, organelle, distance, MrBayes, infinite CAT, species
+  tree, dating and selection.
+- [Tool reference](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/manual/tool-reference.pdf)
+  — plugin-by-plugin GUI/CLI/agent reference.
+- [Supplementary information](https://github.com/Gipsy-The-Sheller/YR-MPE/releases/download/v1.1.0/YR-MPE-1.1.0-supplementary-information.pdf)
+  — benchmark notes and implementation details.
+- [Release v1.1.0](https://github.com/Gipsy-The-Sheller/YR-MPE/releases/tag/v1.1.0)
+  — source archive, Windows binaries and PDFs.
 
-  [Github](https://github.com/Gipsy-The-Sheller/YR-MPE/wiki/single_gene_phylogeny) | [Gitee](https://gitee.com/ZJXMolls/YR-MPE/wikis/workflow/single_gene_phylogeny)
-- **Concatenated multi-gene maximum likelihood phylogeny**: A guide to process multiple loci with the common-used concatenation method, mainly about how to obtain a multigene dataset, how to batch process loci, and how to select partitioned models under YR-MPE's supports.
+## What's new in v1.1.0
 
-  [Github](https://github.com/Gipsy-The-Sheller/YR-MPE/wiki/multi_gene_phylogeny) | [Gitee](https://gitee.com/ZJXMolls/YR-MPE/wikis/workflow/multi_gene_phylogeny)
+- YPhylo Workbench with a typed workspace, provenance Inspector, Selected
+  basket and type-aware recommendations.
+- Local agent bridge, semantic plugin actions, Markdown skills and a JSONL
+  workflow compiler.
+- gCF, sCF, CASTER-site, MSC diagnostics, simplex and bipartition views, and
+  TreeRecs reconciliation.
+- RAxML-NG, ModelTest-NG, ASTER ASTRAL-IV/wASTRAL, codon Z-test and batch
+  dN/dS.
+- Dual-source Windows Initializer (GitHub, Gitee or custom URL).
+- Complete LaTeX manual, case studies, tool reference and supplementary
+  information.
 
-- **Bayesian inference with MrBayes**: A guide to the principle of Bayesian inference, and the basic usage of MrBayes plugin.
-  
-  [Github](https://github.com/Gipsy-The-Sheller/YR-MPE/wiki/bayesian_inference_tutorial) | [Gitee](https://gitee.com/ZJXMolls/YR-MPE/wikis/workflow/bayesian_inference_tutorial)
+## Legacy tutorials
 
-- **Bayesian mixture model analysis with PhyloBayes**: About how to setup a mixture model analysis with PhyloBayes, and diagnose and summarize MCMC, taking CAT-GTR as an example.
+The workflow pages below predate the v1.1.0 interface. They remain useful for
+the underlying methods, but menu names and screenshots may be out of date:
 
-  [Github](https://github.com/Gipsy-The-Sheller/YR-MPE/wiki/mixed_model_phylobayes) | [Gitee](https://gitee.com/ZJXMolls/YR-MPE/wikis/workflow/mixed_model_phylobayes)
+- [Single-gene maximum likelihood](workflow/single_gene_phylogeny)
+- [Concatenated multi-gene phylogeny](workflow/multi_gene_phylogeny)
+- [Bayesian inference with MrBayes](workflow/bayesian_inference_tutorial)
+- [PhyloBayes mixture models](workflow/mixed_model_phylobayes)
+- [ASTRAL tutorial](workflow/aster_tutorial)
 
-For plugin development, see this link: **[Github](https://github.com/Gipsy-The-Sheller/YR-MPE/wiki/plugin_development) | [Gitee](https://gitee.com/ZJXMolls/YR-MPE/wikis/development/plugin_development)**
-
-<!-- ### Quick Links
-
-- [Overview](Overview.md) - Project overview and features
-- [Architecture](Architecture.md) - System architecture and design patterns
-- [Plugins](Plugins.md) - Available plugins and tools
-- [User Guide](User-Guide.md) - User manual and tutorials
-- [Developer Guide](Developer-Guide.md) - Developer documentation -->
-
-#
-
-### What is YR-MPE?
-
-YR-MPE is a **PyQt5-based** molecular phylogenetics analysis platform with a **plugin-based architecture**. It integrates multiple mainstream molecular phylogenetics tools to provide a complete, automated workflow for phylogenetic analysis.
-
-### Key Features
-
-- **Plugin Architecture**: Modular design with easy-to-extend plugin system
-- **14+ Integrated Tools**: Muscle5, MAFFT, IQ-TREE 3, MrBayes, PhyloBayes, and more
-- **Complete Workflow**: From sequence alignment to phylogenetic tree construction
-- **User-Friendly Interface**: MEGA-like UI with real-time progress feedback
-- **Workspace Management**: State persistence and session recovery
-- **Async Execution**: Non-blocking analysis with real-time output
-
----
+For current step-by-step operation, use the case studies and the PDF manual.
 
 ## 中文
 
-Coming out soon~
+这里是 **YR-MPE v1.1.0** 的 wiki。YR-MPE 是 YRTools 的分子系统发育与进化
+插件集，**YPhylo Workbench** 是其中的集成工作台。
 
-<!-- --- -->
+建议从以下页面开始：
 
-<!-- ## Documentation / 文档
+- [安装与首次启动](User-Guide)
+- [工作台使用](Usage)
+- [插件清单](Plugins)
+- [Agent 文件桥](Agent-Bridge)
+- [Case studies](Case-Studies)
+- [架构](Architecture)
+- [更新记录](Changelog)
 
-### For Users / 面向用户
-
-- [Plugins](Plugins.md) - Detailed documentation for each plugin
-- [FAQ](FAQ.md) - Frequently asked questions (Coming soon)
-
-### For Developers / 面向开发者
-
-- [Developer Guide](Developer-Guide.md) - How to develop new plugins (Coming soon)
-- [Architecture](Architecture.md) - System architecture and design patterns (Coming soon)
-- [API Reference](API-Reference.md) - API documentation (Coming soon)
-
----
-
-## Contributing / 贡献
-
-> Time waits for no one.
->
-> 时不待人。
-
-We welcome contributions, including AI-facilitated implementation of good ideas.
-
-我们欢迎贡献，包括那些AI辅助实现的好点子。-->
-
----
-
-## License / 许可证
-
-This project is licensed under the GPL-3.0 License.
-
-本项目使用GPL-3.0许可证。
-
----
-
-## Repositories / 存储库
-
-- **GitHub**: https://github.com/Gipsy-The-Sheller/YR-MPE
-- **Gitee**: https://gitee.com/ZJXMolls/YR-MPE
-
----
-
-**Last Updated**: 2026-02-08
+完整文档以 PDF 为准：
+[用户手册](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/manual/manual.pdf)、
+[案例](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/cases/cases.pdf)、
+[工具参考](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/manual/tool-reference.pdf)。

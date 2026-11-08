@@ -1,3 +1,5 @@
+> **Legacy page.** This tutorial predates YR-MPE v1.1.0. For the current interface, menu names and screenshots use the [user manual](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/manual/manual.pdf) and [case studies](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/cases/cases.pdf).
+
 # Tutorial: Apply a Mixture Modelling Scheme with PhyloBayes-MPI
 
 ## 教程：使用PhyloBayes进行混合替代模型分析

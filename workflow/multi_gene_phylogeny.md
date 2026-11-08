@@ -1,3 +1,5 @@
+> **Legacy page.** This tutorial predates YR-MPE v1.1.0. For the current interface, menu names and screenshots use the [user manual](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/manual/manual.pdf) and [case studies](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/cases/cases.pdf).
+
 # Tutorial: Concatenated Multi-gene Maximum Likelihood Phylogeny
 
 ## 教程：多基因串联系统发育
