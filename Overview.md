@@ -37,7 +37,7 @@ paper title uses YR-MPE.
 5. **Windows-first packaging.** Verified x86_64 Windows builds are bundled for
    tools that are normally UNIX-only.
 
-### What is in v1.1.0
+### What is in v1.2.0
 
 - **Data management:** SeqMatrix, SeqDBG, Sequence Concatenator, TreeMerger,
   One-Step OrthoFinder.
@@ -75,7 +75,7 @@ workflow executor yet, and MCMCTree/IQ2MC, CodeML and HyPhy not wired.
 是其中的集成工作台，提供类型化 workspace、provenance、选择篮、agent
 文件桥和 JSONL workflow 编译。
 
-v1.1.0 覆盖数据管理、比对/修剪、模型与距离、ML/BI、物种树与 concordance、
+v1.2.0 覆盖数据管理、比对/修剪、模型与距离、ML/BI、物种树与 concordance、
 dating、selection 和可视化。当前 ASTER 仍为 v1.24，通用 workflow executor
 尚未完成，MCMCTree/IQ2MC、CodeML/HyPhy 尚未接入。
 

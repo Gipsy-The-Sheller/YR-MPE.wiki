@@ -2,7 +2,7 @@
 
 **English** | [中文](#中文)
 
-Welcome to the wiki for **YR-MPE v1.1.0** — a modular molecular phylogenetics
+Welcome to the wiki for **YR-MPE v1.2.0** — a modular molecular phylogenetics
 and evolution toolkit for the YRTools host, with **YPhylo Workbench** as its
 integrated desktop environment.
 
@@ -18,7 +18,7 @@ integrated desktop environment.
 - **[Case studies](Case-Studies)** — nine worked examples with example data.
 - **[Architecture](Architecture)** — typed workspace, plugin contract,
   provenance and workflow compiler.
-- **[Changelog](Changelog)** — what changed in v1.1.0.
+- **[Changelog](Changelog)** — what changed in v1.2.0.
 
 ## Current documentation
 
@@ -31,13 +31,20 @@ The PDF manual is the authoritative user reference:
   tree, dating and selection.
 - [Tool reference](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/manual/tool-reference.pdf)
   — plugin-by-plugin GUI/CLI/agent reference.
-- [Supplementary information](https://github.com/Gipsy-The-Sheller/YR-MPE/releases/download/v1.1.0/YR-MPE-1.1.0-supplementary-information.pdf)
+- [Supplementary information](https://github.com/Gipsy-The-Sheller/YR-MPE/releases/download/v1.2.0/YR-MPE-1.2.0-supplementary-information.pdf)
   — benchmark notes and implementation details.
-- [Release v1.1.0](https://github.com/Gipsy-The-Sheller/YR-MPE/releases/tag/v1.1.0)
+- [Release v1.2.0](https://github.com/Gipsy-The-Sheller/YR-MPE/releases/tag/v1.2.0)
   — source archive, Windows binaries and PDFs.
 
-## What's new in v1.1.0
+## What's new in v1.2.0
 
+- Executable workflows: `WORKSPACE -> Record & Workflow -> Run Workflow...`
+  compiles, validates and runs a JSONL plan, with agent actions for plan,
+  validation, status and console.
+- Workspace reopen restores the Selected basket, selection state and model
+  subtype; dataset buttons switch the canvas.
+- Site diagnostics splits sCF and CASTER qCF simplex views; qCF points are
+  coloured by CULength.
 - YPhylo Workbench with a typed workspace, provenance Inspector, Selected
   basket and type-aware recommendations.
 - Local agent bridge, semantic plugin actions, Markdown skills and a JSONL
@@ -65,7 +72,7 @@ For current step-by-step operation, use the case studies and the PDF manual.
 
 ## 中文
 
-这里是 **YR-MPE v1.1.0** 的 wiki。YR-MPE 是 YRTools 的分子系统发育与进化
+这里是 **YR-MPE v1.2.0** 的 wiki。YR-MPE 是 YRTools 的分子系统发育与进化
 插件集，**YPhylo Workbench** 是其中的集成工作台。
 
 建议从以下页面开始：

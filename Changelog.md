@@ -1,5 +1,22 @@
 # Changelog / 更新记录
 
+## v1.2.0 — 2026-11-10
+
+Source, Windows binaries and PDFs are on the
+[release page](https://github.com/Gipsy-The-Sheller/YR-MPE/releases/tag/v1.2.0).
+
+- **Workflow Runner**: `WORKSPACE -> Record & Workflow -> Run Workflow...`
+  compiles, validates and executes a JSONL plan; placeholders are rebound to
+  the files each tool actually produced.
+- **Agent execution**: `workflow.inspect_plan`, `validate`, `run`, `stop`,
+  `inspect_status` and `inspect_console`.
+- **Workspace reopen**: Selected basket, selection state and model subtype
+  survive a restart; dataset buttons switch the canvas.
+- **Concordance**: separate sCF and CASTER qCF simplex views; qCF colour by
+  CULength.
+- **Cleanup**: removed the legacy multigene shell, Console PhyloBOT project
+  and bundled iFlow runtime; application renamed to YPhylo Workbench.
+
 ## v1.1.0 — 2026-11-09
 
 Preprint release. Source, Windows binaries and PDFs are on the

@@ -20,8 +20,8 @@ bundled Windows executables and the MPI/BEAGLE setup are Windows-specific.
 
 1. Download the [YRTools](https://github.com/Gipsy-The-Sheller/YRTools)
    release and extract it to a writable folder.
-2. Download the YR-MPE **v1.1.0 source archive** from the
-   [release page](https://github.com/Gipsy-The-Sheller/YR-MPE/releases/tag/v1.1.0).
+2. Download the YR-MPE **v1.2.0 source archive** from the
+   [release page](https://github.com/Gipsy-The-Sheller/YR-MPE/releases/tag/v1.2.0).
    Extract it so the repository root is
    `<YRTools_root>/plugins/YR-MPE/`.
 3. Either extract `YR-MPE-bins-win64.zip` at the `YR_MPE/` level so its `bin/`
@@ -84,7 +84,7 @@ look but is not suitable for Bayesian runs or provenance.
 
 ## 中文
 
-Windows 用户建议直接使用 v1.1.0 release：把源码解压到
+Windows 用户建议直接使用 v1.2.0 release：把源码解压到
 `<YRTools_root>/plugins/YR-MPE/`，把 `YR-MPE-bins-win64.zip` 解压到
 `YR_MPE/`（使其中的 `bin/` 与 `YR_MPE/bin` 合并），然后运行 YRTools 的 `launcher.vbs`。首次启动时 Initializer
 可从 GitHub/Gitee/自定义 URL 下载 binaries，并写入 `config.json`。

@@ -4,7 +4,7 @@
 
 ## English
 
-YR-MPE v1.1.0 documents 40 plugins in eight menu groups. The PDF
+YR-MPE v1.2.0 documents 41 plugins in eight menu groups. The PDF
 [tool reference](https://github.com/Gipsy-The-Sheller/YR-MPE/raw/main/docs/manual/tool-reference.pdf)
 is generated from the same skill files and is the authoritative per-plugin
 reference.
@@ -18,6 +18,7 @@ reference.
 | Sequence Concatenator | Concatenate alignments with a NEXUS charset |
 | TreeMerger | Merge Newick gene-tree files |
 | One-Step OrthoFinder | GBFF/GB → proteomes/CDS → OrthoFinder → single-copy orthogroups |
+| Workflow Runner | Compile and execute a JSONL workflow; rebind placeholders and collect typed outputs |
 
 ### ALIGN — alignment and trimming
 
@@ -90,7 +91,7 @@ reference.
 
 ## 中文
 
-v1.1.0 记录 40 个插件，按 WORKSPACE、ALIGN、MODEL、DISTANCE、PHYLOGENY、
+v1.2.0 记录 41 个插件，按 WORKSPACE、ALIGN、MODEL、DISTANCE、PHYLOGENY、
 SPECIES TREE、CLOCK、SELECTION 八组组织。完整参数和 GUI/CLI 映射见 PDF
 tool reference。当前 ASTER 仍为 v1.24；ASTER2、MCMCTree/IQ2MC、CodeML/HyPhy
 尚未接入。
